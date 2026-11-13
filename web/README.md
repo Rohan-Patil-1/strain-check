@@ -30,4 +30,4 @@ Open `http://localhost:8000`, wait for the model progress bar to reach 100%, cho
 
 When analysis finishes, **Download annotated video** saves a WebM containing the video, skeleton, detected angles, and per-frame posture status. Green means the current prototype thresholds classify the posture as okay; red means it should be reviewed; amber means pose data was insufficient.
 
-This is a browser prototype. The scoring logic is intentionally labeled prototype screening and must be cross-checked against the Python implementation and official worksheets before formal use.
+This is a browser prototype. The scoring logic is intentionally labeled prototype screening and is not formal workplace-safety advice.
