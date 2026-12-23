@@ -26,6 +26,7 @@ The [Week 6-8 task list](docs/week-6-to-8-task-list.md) covers IMU fusion and th
 The browser prototype now also includes:
 
 - On-demand live camera preview, framing guidance, and local recording without audio.
+- Guided prepare, capture/select, review, analysis, and results stages with model-load retry.
 - Optional phone DeviceMotion capture and repetition-frequency estimation.
 - Body-region strain heatmap visualization.
 - Plain-language guidance in English, Spanish, and Hindi.
