@@ -53,7 +53,9 @@ let poseLandmarker;
 let latestResults;
 let latestAnnotatedVideo;
 let modelError;
+let analysisInProgress = false;
 let videoReady = false;
+let videoReviewable = false;
 let videoReviewed = false;
 let motionCapture;
 let motionCaptureActive = false;
@@ -120,11 +122,17 @@ function setModelProgress(value, label) {
 
 function updateAnalyzeState() {
   const ready = Boolean(poseLandmarker && videoReady && videoReviewed);
-  reviewConfirmButton.disabled = !videoReady || videoReviewed;
+  reviewConfirmButton.disabled = !videoReviewable || videoReviewed;
   reviewConfirmButton.textContent = videoReviewed ? "Clip reviewed" : "I've reviewed this clip";
   analysisAction.hidden = !videoReviewed;
   analyzeButton.disabled = !ready;
-  analyzeButton.title = ready ? "Analyze the reviewed video" : "Prepare the model and review the video first";
+  analyzeButton.title = ready
+    ? "Analyze the reviewed video"
+    : !poseLandmarker
+      ? "Prepare the model before analysis"
+      : !videoReviewed
+        ? "Review the clip before analysis"
+        : "Wait for the clip duration before analysis";
   updateWorkflowProgress();
 }
 
@@ -133,11 +141,9 @@ function updateWorkflowProgress() {
     ? 0
     : !videoSourceName
       ? 1
-      : !videoReady
+      : !videoReviewable || !videoReviewed
         ? 2
-        : !videoReviewed
-          ? 2
-          : !latestResults
+        : !videoReady || !latestResults
           ? 3
           : 4;
   for (const [index, step] of workflowSteps.entries()) {
@@ -165,7 +171,11 @@ async function initializePoseLandmarker() {
     if (!reviewPanel.hidden) {
       status.textContent = videoReady
         ? videoReviewed ? "Model ready. Analyze the reviewed clip when ready." : "Model ready. Review the clip before analysis."
-        : "Model ready. The video is still loading.";
+        : videoReviewable
+          ? videoReviewed
+            ? "Model ready. Waiting for the clip duration before analysis."
+            : "Model ready. You can review the clip while its duration loads."
+          : "Model ready. The video is still loading.";
     }
     updateAnalyzeState();
   } catch (error) {
@@ -197,11 +207,13 @@ retryModelButton.addEventListener("click", initializePoseLandmarker);
 initializePoseLandmarker();
 
 reviewConfirmButton.addEventListener("click", () => {
-  if (!videoReady) return;
+  if (!videoReviewable) return;
   videoReviewed = true;
   updateAnalyzeState();
   status.textContent = poseLandmarker
-    ? "Clip reviewed. Analyze it when you are ready."
+    ? videoReady
+      ? "Clip reviewed. Analyze it when you are ready."
+      : "Clip reviewed. Waiting for the video duration before analysis."
     : modelError
       ? "Clip reviewed. Retry model setup before analyzing."
       : "Clip reviewed. Waiting for the pose model to finish loading.";
@@ -219,6 +231,7 @@ videoFile.addEventListener("change", () => {
   }
   video.src = URL.createObjectURL(file);
   videoReady = false;
+  videoReviewable = false;
   reviewPanel.hidden = false;
   status.textContent = modelError ? "Analysis is unavailable until model setup succeeds." : "Loading the video for review...";
   updateAnalyzeState();
@@ -297,6 +310,7 @@ recordToggle.addEventListener("click", () => {
       videoFile.value = "";
       video.src = recordedVideoUrl;
       videoReady = false;
+      videoReviewable = false;
       reviewPanel.hidden = false;
       status.textContent = "Recording ready. Review the clip while the model finishes loading.";
       cameraStatus.textContent = "Recording ready. Review the video below, then analyze it when ready.";
@@ -326,31 +340,50 @@ window.addEventListener("pagehide", () => {
   cameraStream?.getTracks().forEach((track) => track.stop());
 });
 
-video.addEventListener("loadedmetadata", () => {
-  videoReady = Number.isFinite(video.duration) && video.duration > 0;
+function updateVideoReadiness() {
+  videoReviewable = video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
+  videoReady = videoReviewable && Number.isFinite(video.duration) && video.duration > 0;
   reviewPanel.hidden = false;
-  overlay.width = video.videoWidth || 1280;
-  overlay.height = video.videoHeight || 720;
-  const aspectRatio = `${overlay.width} / ${overlay.height}`;
-  video.style.aspectRatio = aspectRatio;
-  overlay.style.aspectRatio = aspectRatio;
-  status.textContent = poseLandmarker
-    ? "Clip ready. Review it, then continue to analysis."
-    : modelError
-      ? "Clip ready. Retry model setup before analyzing."
-      : "Video ready. Finishing model setup...";
+  if (video.videoWidth > 0 && video.videoHeight > 0) {
+    overlay.width = video.videoWidth;
+    overlay.height = video.videoHeight;
+    const aspectRatio = `${overlay.width} / ${overlay.height}`;
+    video.style.aspectRatio = aspectRatio;
+    overlay.style.aspectRatio = aspectRatio;
+  }
+  if (!analysisInProgress && !latestResults) {
+    status.textContent = videoReady
+      ? poseLandmarker
+        ? videoReviewed ? "Clip reviewed. Analyze it when you are ready." : "Clip ready. Review it, then continue to analysis."
+        : modelError
+          ? "Clip ready. Retry model setup before analyzing."
+          : "Video ready. Finishing model setup..."
+      : videoReviewable
+        ? modelError
+          ? "Clip can be reviewed. Retry model setup before analysis."
+          : "Clip can be reviewed. Waiting for its duration before analysis."
+        : modelError
+          ? "Analysis is unavailable until model setup succeeds."
+          : "Loading the video for review...";
+  }
   updateAnalyzeState();
-});
+}
+
+for (const eventName of ["loadedmetadata", "durationchange", "loadeddata", "canplay"]) {
+  video.addEventListener(eventName, updateVideoReadiness);
+}
 
 video.addEventListener("error", () => {
   videoReady = false;
+  videoReviewable = false;
   reviewPanel.hidden = false;
   status.textContent = "This video could not be loaded. Try a different video file or record a new clip.";
   updateAnalyzeState();
 });
 
 analyzeButton.addEventListener("click", async () => {
-  if (!poseLandmarker || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+  if (!poseLandmarker || !videoReady || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+  analysisInProgress = true;
   analyzeButton.disabled = true;
   analyzeButton.textContent = "Analyzing...";
   latestResults = null;
@@ -411,6 +444,7 @@ analyzeButton.addEventListener("click", async () => {
   } finally {
     if (recorder && recorder.state !== "inactive") recorder.stop();
     await seekTo(originalTime);
+    analysisInProgress = false;
     analyzeButton.textContent = "Analyze video";
     updateAnalyzeState();
   }

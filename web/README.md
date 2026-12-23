@@ -9,6 +9,7 @@ The page:
 - lets a user select a local video or start an explicit live camera preview with framing guidance and recording controls;
 - records camera video without audio after permission is granted; camera recordings remain in the browser and use the existing analysis flow;
 - guides users through model preparation, capture/selection, clip review, analysis, and results; model setup errors include a retry action;
+- enables clip review as soon as a frame is playable, while analysis waits for finite duration metadata;
 - loads MediaPipe Tasks Vision in the browser;
 - samples a full local video timeline with Pose Landmarker;
 - calculates browser-side joint angles;
