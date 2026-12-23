@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#123d70">
+    <link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32x32.png">
     <title>About Strain Check</title>
     <style>
       :root { color: #091a33; background: #dceafa; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
@@ -11,7 +13,9 @@
       body { background: linear-gradient(135deg, #dceafa 0%, #bad5ef 54%, #edf6ff 100%); margin: 0; }
       main { margin: 0 auto; max-width: 74rem; padding: clamp(1rem, 4vw, 3rem); }
       nav { align-items: center; display: flex; justify-content: space-between; margin-bottom: clamp(3rem, 8vw, 7rem); }
-      .brand, .eyebrow { color: #123d70; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      .brand { align-items: center; display: flex; }
+      .brand-logo { display: block; height: 32px; max-width: 100%; width: auto; }
+      .eyebrow { color: #123d70; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
       nav a { color: #23629b; font-size: .85rem; font-weight: 800; text-decoration: none; }
       header { border-left: 4px solid #2672b9; margin-bottom: 4rem; padding-left: 1.25rem; }
       h1 { color: #123d70; font-family: Georgia, serif; font-size: clamp(2.4rem, 4.6vw, 5rem); font-weight: 400; letter-spacing: -.045em; line-height: .98; margin: 0; max-width: none; white-space: nowrap; }
@@ -51,7 +55,7 @@
   </head>
   <body>
     <main>
-      <nav><div class="brand">Strain Check / About</div><a href="./index.html">Back to analysis</a></nav>
+      <nav><div class="brand"><img class="brand-logo" src="./assets/brand/logo.svg" alt="Strain Check"></div><a href="./index.html">Back to analysis</a></nav>
       <header>
         <div class="eyebrow">A small tool for a large question</div>
         <h1>Make invisible strain easier to see.</h1>

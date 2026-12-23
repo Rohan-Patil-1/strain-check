@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
+  <title id="title">Strain Check</title>
+  <rect width="64" height="64" rx="14" fill="#0E2A47"/>
+  <path d="M15 33 L26.5 44.5 L49 19" fill="none" stroke="#7DBBFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
