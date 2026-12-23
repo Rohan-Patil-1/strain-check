@@ -13,7 +13,7 @@
         --forest: #0b3568;
         --leaf: #c5dcf2;
         --paper: #dceafa;
-        --coral: #1d6eaf;
+        --coral: #155589;
         --line: #a8c6e3;
         color: var(--ink);
         background: var(--paper);
@@ -26,23 +26,33 @@
       .topbar > div:last-child { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; }
       .brand { align-items: center; color: var(--forest); display: flex; }
       .brand-logo { display: block; height: 32px; max-width: 100%; width: auto; }
-      .privacy { border: 1px solid var(--line); color: #4c6a8c; font-size: .68rem; letter-spacing: .08em; padding: .45rem .6rem; text-transform: uppercase; }
+      .privacy { border: 1px solid var(--line); color: #40566e; font-size: .68rem; letter-spacing: .08em; padding: .45rem .6rem; text-transform: uppercase; }
       .about-link { color: var(--forest); font-size: .78rem; font-weight: 800; text-decoration: none; }
       .hero { display: block; margin-bottom: 2rem; }
       h1 { color: var(--forest); font-family: Georgia, serif; font-size: clamp(2.45rem, 5.2vw, 4.8rem); font-weight: 400; letter-spacing: -.03em; line-height: .98; margin: 0; max-width: none; white-space: nowrap; }
-      .intro { border-left: 3px solid var(--coral); color: #4c6580; font-size: 1rem; line-height: 1.55; margin: 1.5rem 0 0; max-width: 42rem; padding-left: 1rem; }
-      .signal-strip { align-items: center; background: #0b3568; color: #dceafa; display: flex; gap: 1.25rem; justify-content: space-between; margin-bottom: 2rem; overflow: hidden; padding: 1rem 1.25rem; position: relative; }
-      .signal-strip::after { background: repeating-linear-gradient(90deg, transparent 0 28px, rgba(220,234,250,.16) 29px 30px); content: ""; inset: 0; pointer-events: none; position: absolute; }
-      .signal-strip span { font-size: .7rem; font-weight: 800; letter-spacing: .12em; position: relative; text-transform: uppercase; z-index: 1; }
-      .signal-mark { background: #77b2df; height: 2px; margin: 0 auto; max-width: 18rem; position: relative; width: 30%; z-index: 1; }
+      .intro { border-left: 3px solid var(--coral); color: #40566e; font-size: 1rem; line-height: 1.55; margin: 1.5rem 0 0; max-width: 42rem; padding-left: 1rem; }
+      .hero-note { color: #40566e; font-size: .78rem; line-height: 1.5; margin: .75rem 0 0; }
+      .signal-strip { align-items: center; color: #40566e; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; margin-bottom: 1.5rem; }
+      .signal-strip span { background: #e9f3fd; border: 1px solid var(--line); font-size: .66rem; font-weight: 800; letter-spacing: .08em; padding: .45rem .6rem; text-transform: uppercase; }
+      .signal-mark { display: none; }
       .workspace { background: #e9f3fd; border: 1px solid var(--line); box-shadow: 12px 12px 0 #9fc1e2; padding: clamp(1rem, 3vw, 2rem); }
       .model-row { align-items: center; display: flex; gap: 1rem; justify-content: space-between; }
       .eyebrow { color: var(--coral); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-      .model-state { color: #4c6580; font-size: .88rem; margin: .35rem 0 0; }
+      .model-state { color: #40566e; font-size: .88rem; margin: .35rem 0 0; }
       .model-percent { color: var(--forest); font-size: 1.25rem; font-weight: 800; }
       progress { accent-color: var(--coral); display: block; height: .55rem; margin-top: 1rem; width: 100%; }
+      [hidden] { display: none !important; }
+      .prepare-panel { background: #f4f9fe; border: 1px solid var(--line); padding: 1rem; }
+      .model-error { align-items: center; background: #fff0ed; border: 1px solid #d99082; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-top: .75rem; padding: .75rem; }
+      .model-error p { color: #743729; flex: 1 1 16rem; font-size: .86rem; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+      .workflow-steps { display: grid; gap: .5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; }
+      .workflow-steps li { align-items: center; color: #40566e; display: flex; flex-direction: column; font-size: .74rem; gap: .35rem; min-width: 0; text-align: center; }
+      .step-marker { align-items: center; background: #e1eaf3; border: 1px solid #a8b9ca; border-radius: 50%; color: #40566e; display: inline-flex; font-size: .75rem; font-weight: 800; height: 1.7rem; justify-content: center; width: 1.7rem; }
+      .workflow-steps li.is-current { color: var(--forest); font-weight: 800; }
+      .workflow-steps li.is-current .step-marker { background: var(--forest); border-color: var(--forest); color: white; }
+      .workflow-steps li.is-complete .step-marker { background: #d6eddf; border-color: #4a8a63; color: #1e5e36; }
       .camera-capture { background: var(--leaf); border: 1px solid var(--line); margin: 1.5rem 0; padding: 1rem; }
-      .camera-intro, .camera-guidance { color: #4c6580; font-size: .88rem; line-height: 1.5; margin: .5rem 0; }
+      .camera-intro, .camera-guidance { color: #40566e; font-size: .88rem; line-height: 1.5; margin: .5rem 0; }
       .camera-preview-wrap { aspect-ratio: 16 / 9; background: #10233f; margin-top: 1rem; overflow: hidden; position: relative; }
       .camera-preview-wrap::before { align-items: center; color: #dceafa; content: "Camera preview appears here when enabled"; display: flex; inset: 0; justify-content: center; padding: 1rem; position: absolute; text-align: center; }
       .camera-preview-wrap.is-active::before { content: none; }
@@ -51,47 +61,61 @@
       .framing-guide::before { border-left: 1px dashed rgba(255,255,255,.6); border-right: 1px dashed rgba(255,255,255,.6); content: ""; inset: 0 28%; position: absolute; }
       .framing-guide::after { background: rgba(9,26,51,.72); bottom: .5rem; color: white; content: "Keep the full body in frame"; font-size: .72rem; left: 50%; padding: .3rem .5rem; position: absolute; transform: translateX(-50%); white-space: nowrap; }
       .camera-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
-      .camera-status { color: #4c6580; font-size: .88rem; line-height: 1.5; margin: .75rem 0 0; min-height: 1.4em; }
-      .camera-privacy { color: #5f7690; font-size: .75rem; line-height: 1.45; margin: .5rem 0 0; }
-      .capture-divider { align-items: center; color: #4c6580; display: flex; font-size: .72rem; font-weight: 800; gap: .75rem; justify-content: center; letter-spacing: .08em; margin: 1.5rem 0; text-transform: uppercase; }
+      .camera-status { color: #40566e; font-size: .88rem; line-height: 1.5; margin: .75rem 0 0; min-height: 1.4em; }
+      .camera-privacy { color: #40566e; font-size: .75rem; line-height: 1.45; margin: .5rem 0 0; }
+      .capture-divider { align-items: center; color: #40566e; display: flex; font-size: .72rem; font-weight: 800; gap: .75rem; justify-content: center; letter-spacing: .08em; margin: 1.5rem 0; text-transform: uppercase; }
       .capture-divider::before, .capture-divider::after { background: var(--line); content: ""; flex: 1; height: 1px; }
-      .upload-row { align-items: stretch; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) auto; margin: 1.5rem 0; }
+      .optional-motion { margin: 1rem 0; }
+      .optional-motion summary { color: #40566e; cursor: pointer; font-size: .85rem; font-weight: 800; }
+      .upload-row { margin: 1.5rem 0; }
       .upload-label { align-items: center; background: var(--leaf); border: 1px dashed #6e9bc8; color: var(--forest); cursor: pointer; display: flex; gap: 1rem; min-height: 5rem; padding: 1rem; }
+      #video-file:focus-visible + .upload-label { outline: 3px solid #bd5b21; outline-offset: 3px; }
       .upload-label strong { display: block; font-size: 1rem; }
       .upload-label span { color: var(--coral); font-family: Georgia, serif; font-size: 1.6rem; }
-      .upload-label small { color: #4c6580; display: block; margin-top: .25rem; }
+      .upload-label small { color: #40566e; display: block; margin-top: .25rem; }
       input[type="file"] { height: 1px; opacity: 0; position: absolute; width: 1px; }
       button { background: var(--forest); border: 0; color: white; cursor: pointer; font: inherit; font-weight: 800; min-height: 3.2rem; padding: .8rem 1rem; }
       button:hover:not(:disabled) { background: var(--coral); }
       button:disabled { background: #9aa89d; cursor: not-allowed; }
+      button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, video:focus-visible { outline: 3px solid #bd5b21; outline-offset: 3px; }
       .video-wrap { background: #10233f; position: relative; }
       video { aspect-ratio: 16 / 9; background: #10233f; display: block; max-height: 42rem; object-fit: contain; width: 100%; }
       #overlay { height: 100%; left: 0; pointer-events: none; position: absolute; top: 0; width: 100%; }
+      .review-panel, .results-panel { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+      .section-heading { color: var(--forest); font-family: Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; margin: .35rem 0 .5rem; }
+      .section-heading:focus { outline: 3px solid #bd5b21; outline-offset: 3px; }
+      .section-intro { color: #40566e; font-size: .88rem; line-height: 1.5; margin: 0 0 1rem; }
+      .review-actions { margin-top: 1rem; }
+      .analysis-action { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-top: 1rem; }
+      .analysis-action label { color: #40566e; font-size: .85rem; }
+      .analysis-action > div { display: grid; gap: .35rem; }
+      #analyze { min-width: 12rem; }
+      .result-disclaimer { background: #e4eef8; color: #3e5872; font-size: .82rem; line-height: 1.5; margin: 0 0 1rem; padding: .75rem 1rem; }
+      .result-disclaimer strong { color: var(--forest); }
       .controls { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-top: 1rem; }
-      .controls label { color: #4c6580; font-size: .85rem; }
+      .controls label { color: #40566e; font-size: .85rem; }
       input[type="number"] { background: var(--paper); border: 1px solid var(--line); color: var(--ink); padding: .65rem; width: 4.5rem; }
       #progress { margin-top: 1.2rem; }
-      #status { color: #4c6580; font-size: .9rem; min-height: 1.5rem; }
+      #status { color: #40566e; font-size: .9rem; min-height: 1.5rem; }
       .results { display: grid; gap: .75rem; grid-template-columns: repeat(4, 1fr); margin-top: 2rem; }
       .metric { background: var(--leaf); min-height: 6.5rem; padding: 1rem; }
-      .metric span { color: #4c6580; display: block; font-size: .75rem; text-transform: uppercase; }
+      .metric span { color: #40566e; display: block; font-size: .75rem; text-transform: uppercase; }
       .metric strong { color: var(--forest); display: block; font-family: Georgia, serif; font-size: 2rem; font-weight: 400; margin-top: .7rem; overflow-wrap: anywhere; }
-      .notes { color: #5f7690; font-size: .78rem; line-height: 1.5; margin: 1.5rem 0 0; max-width: 65ch; }
       .trust-grid { border-top: 1px solid var(--line); display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; padding-top: 2rem; }
       .trust-card { background: #d5e7f8; padding: 1.25rem; }
       .trust-card h2 { color: var(--forest); font-family: Georgia, serif; font-size: 1.45rem; font-weight: 400; margin: .35rem 0 .65rem; }
-      .trust-card p, .trust-card li { color: #4c6580; font-size: .86rem; line-height: 1.55; }
+      .trust-card p, .trust-card li { color: #40566e; font-size: .86rem; line-height: 1.55; }
       .trust-card ul { margin: .5rem 0 0; padding-left: 1.1rem; }
       .fine-print { font-size: .72rem !important; }
       .guidance { background: #d5e7f8; margin-top: 1.5rem; padding: 1.25rem; }
       .guidance h2 { color: var(--forest); font-family: Georgia, serif; font-size: 1.45rem; font-weight: 400; margin: .35rem 0 .65rem; }
-      .guidance p { color: #4c6580; line-height: 1.55; margin: .4rem 0; }
+      .guidance p { color: #40566e; line-height: 1.55; margin: .4rem 0; }
       .guidance-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1.5rem; }
       .heatmap-card { background: #f4f9fe; padding: 1rem; }
       .heatmap-card h2 { color: var(--forest); font-family: Georgia, serif; font-size: 1.35rem; font-weight: 400; margin: 0 0 .5rem; }
       #heatmap { display: block; height: 12rem; width: 100%; }
       .motion-row { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
-      .motion-row small { color: #4c6580; }
+      .motion-row small { color: #40566e; }
       select { background: var(--paper); border: 1px solid var(--line); color: var(--ink); padding: .65rem; }
       @media print { .topbar, .hero, .signal-strip, .upload-row, .video-wrap, .controls, #progress, #status, .trust-grid { display: none; } .workspace { border: 0; box-shadow: none; } }
       @media (max-width: 680px) {
@@ -99,9 +123,13 @@
         .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 3rem; }
         .topbar > div:last-child { width: 100%; }
         h1 { font-size: clamp(2.35rem, 11vw, 4rem); white-space: normal; }
-        .signal-strip { align-items: flex-start; flex-direction: column; gap: .55rem; }
-        .signal-mark { margin: .2rem 0; width: 7rem; }
+        .signal-strip { align-items: flex-start; gap: .4rem; }
         .workspace { box-shadow: 6px 6px 0 var(--leaf); padding: 1rem; }
+        .prepare-panel { padding: .75rem; }
+        .workflow-steps { gap: .2rem; }
+        .workflow-steps li { font-size: .64rem; }
+        .analysis-action { align-items: stretch; display: grid; grid-template-columns: 1fr; }
+        #analyze { width: 100%; }
         .model-row > div { flex: 1; min-width: 0; }
         .model-state, .upload-label small { overflow-wrap: anywhere; }
         .camera-capture { padding: .75rem; }
@@ -130,16 +158,30 @@
       <section class="hero">
         <h1>See where work asks too much.</h1>
         <p class="intro">A local browser prototype that reads posture from ordinary phone video and returns an early ergonomic screening signal.</p>
+        <p class="hero-note">Videos stay on your device. Results are for prototype screening, not formal safety or medical decisions.</p>
       </section>
       <div class="signal-strip" aria-label="Project principles"><span>Local first</span><div class="signal-mark"></div><span>Explainable</span><div class="signal-mark"></div><span>Human reviewed</span></div>
       <section class="workspace">
-        <div class="model-row">
-          <div><div class="eyebrow">01 / Prepare this device</div><p id="model-status" class="model-state" role="status">Installing the full-accuracy pose model for the first time...</p></div>
-          <strong id="model-percent" class="model-percent">0%</strong>
-        </div>
-        <progress id="model-progress" value="0" max="1" aria-label="Pose model installation progress"></progress>
+        <section class="prepare-panel" aria-labelledby="prepare-title">
+          <div class="model-row">
+            <div><div class="eyebrow" id="prepare-title">01 / Prepare this device</div><p id="model-status" class="model-state" role="status" aria-live="polite">Setting up the pose model for this device...</p></div>
+            <strong id="model-percent" class="model-percent">0%</strong>
+          </div>
+          <progress id="model-progress" value="0" max="1" aria-label="Pose model setup progress"></progress>
+          <div id="model-error" class="model-error" hidden>
+            <p id="model-error-message" role="alert"></p>
+            <button id="retry-model" type="button">Retry setup</button>
+          </div>
+        </section>
+        <ol class="workflow-steps" aria-label="Analysis steps">
+          <li data-workflow-step="0" aria-current="step"><span class="step-marker">1</span><span>Prepare</span></li>
+          <li data-workflow-step="1"><span class="step-marker">2</span><span>Record / select</span></li>
+          <li data-workflow-step="2"><span class="step-marker">3</span><span>Review</span></li>
+          <li data-workflow-step="3"><span class="step-marker">4</span><span>Analyze</span></li>
+          <li data-workflow-step="4"><span class="step-marker">5</span><span>Results</span></li>
+        </ol>
         <section class="camera-capture" aria-labelledby="camera-title">
-          <div class="eyebrow" id="camera-title">02 / Record a video here</div>
+          <div class="eyebrow" id="camera-title">02 / Record or select a video</div>
           <p class="camera-intro">Preview your camera and check the framing before you record. Camera access starts only when you choose Preview camera.</p>
           <div class="camera-preview-wrap" id="camera-preview-wrap">
             <video id="camera-preview" class="camera-preview" autoplay playsinline muted aria-label="Live camera preview"></video>
@@ -155,37 +197,54 @@
         </section>
         <div class="capture-divider" aria-hidden="true">Or choose a video already recorded</div>
         <div class="upload-row">
-          <label class="upload-label" for="video-file"><span>03</span><div><strong>Choose a video from your device</strong><small>Select a local video file · it stays on this device</small></div></label>
           <input id="video-file" type="file" accept="video/*">
-          <button id="analyze" type="button" title="Choose a video first" disabled>Analyze full video</button>
+          <label class="upload-label" for="video-file"><span>02</span><div><strong>Choose a video from your device</strong><small>Select a local video file · it stays on this device</small></div></label>
         </div>
-        <div class="video-wrap"><video id="video" controls playsinline></video><canvas id="overlay" aria-label="Annotated posture overlay"></canvas></div>
-        <div class="controls">
-          <button id="export" type="button" disabled>Download results</button>
-          <button id="export-video" type="button" disabled title="Run the full analysis first">Download annotated video</button>
-          <button id="print-report" type="button" disabled>Print / save report</button>
-          <label>Sample every <input id="sample-rate" type="number" min="1" max="30" value="10"> frames/sec</label>
-        </div>
-        <div class="motion-row"><button id="motion-toggle" type="button">Capture phone motion</button><small id="motion-status">Optional: capture motion while the video is analyzed on a phone.</small></div>
-        <progress id="progress" value="0" max="1" aria-label="Video analysis progress"></progress>
-        <p id="status" role="status">Prepare the model, then choose a video.</p>
-        <section class="results" aria-live="polite">
-          <div class="metric"><span>Frames analyzed</span><strong id="frames">-</strong></div>
-          <div class="metric"><span>Pose detected</span><strong id="poses">-</strong></div>
-          <div class="metric"><span>Average RULA</span><strong id="rula">-</strong></div>
-          <div class="metric"><span>Average REBA</span><strong id="reba">-</strong></div>
+        <details class="optional-motion">
+          <summary>Optional: include phone motion data</summary>
+          <div class="motion-row"><button id="motion-toggle" type="button">Capture phone motion</button><small id="motion-status">Capture motion separately while the task is performed.</small></div>
+        </details>
+        <section class="review-panel" id="review-panel" aria-labelledby="review-title" hidden>
+          <div class="eyebrow">03 / Review</div>
+          <h2 class="section-heading" id="review-title">Review before analysis</h2>
+          <p class="section-intro">Play the clip and make sure the participant and posture are visible before analyzing.</p>
+          <div class="video-wrap"><video id="video" controls playsinline></video><canvas id="overlay" aria-label="Annotated posture overlay"></canvas></div>
+          <div class="review-actions">
+            <button id="confirm-review" type="button" disabled>I've reviewed this clip</button>
+          </div>
+          <div class="analysis-action" id="analysis-action" hidden>
+            <div><div class="eyebrow">04 / Analyze</div><label>Sample every <input id="sample-rate" type="number" min="1" max="30" value="10"> frames/sec</label></div>
+            <button id="analyze" type="button" title="Prepare the model and review the clip first" disabled>Analyze video</button>
+          </div>
+          <progress id="progress" value="0" max="1" aria-label="Video analysis progress" hidden></progress>
+          <p id="status" role="status" aria-live="polite">Ready when the video and model are prepared.</p>
         </section>
-        <div class="guidance-grid">
-          <section class="guidance"><label class="eyebrow" for="language">Guidance language</label><select id="language" aria-label="Guidance language"></select><h2 id="guidance-title">Plain-language review</h2><p id="guidance-message">Run an analysis to receive a plain-language summary.</p><p id="guidance-disclaimer">Prototype screening only.</p></section>
-          <section class="heatmap-card"><h2>Body-region strain heatmap</h2><canvas id="heatmap" aria-label="Body-region strain heatmap"></canvas></section>
-        </div>
-        <p class="notes">Prototype screening only. Do not use the results as formal workplace-safety advice. Videos stay in this browser and are not uploaded by the app.</p>
+        <section class="results-panel" id="results-panel" aria-labelledby="results-title" hidden>
+          <div class="eyebrow">05 / Results</div>
+          <h2 class="section-heading" id="results-title" tabindex="-1">Screening summary</h2>
+          <p class="result-disclaimer"><strong>Prototype screening only.</strong> These results are not medical advice or a formal workplace-safety determination.</p>
+          <section class="results" aria-live="polite">
+            <div class="metric"><span>Frames analyzed</span><strong id="frames">-</strong></div>
+            <div class="metric"><span>Pose detected</span><strong id="poses">-</strong></div>
+            <div class="metric"><span>Average RULA</span><strong id="rula">-</strong></div>
+            <div class="metric"><span>Average REBA</span><strong id="reba">-</strong></div>
+          </section>
+          <div class="controls">
+            <button id="export" type="button" disabled>Download results</button>
+            <button id="export-video" type="button" disabled title="Run the full analysis first">Download annotated video</button>
+            <button id="print-report" type="button" disabled>Print / save report</button>
+          </div>
+          <div class="guidance-grid">
+            <section class="guidance"><label class="eyebrow" for="language">Guidance language</label><select id="language" aria-label="Guidance language"></select><h2 id="guidance-title">Plain-language review</h2><p id="guidance-message">Run an analysis to receive a plain-language summary.</p><p id="guidance-disclaimer">Prototype screening only.</p></section>
+            <section class="heatmap-card"><h2>Body-region strain heatmap</h2><canvas id="heatmap" aria-label="Body-region strain heatmap"></canvas></section>
+          </div>
+        </section>
         <section class="trust-grid" aria-label="Privacy and safety information">
           <article class="trust-card"><div class="eyebrow">Privacy</div><h2>Your video stays here</h2><p>The selected video is processed in this browser. This project does not upload, store, sell, or share your video with the author, managers, or a project server. Only the model files are downloaded.</p><p class="fine-print">The public CDN and hosting provider may receive ordinary request metadata such as IP address when loading website assets. The video file itself is not sent by this app.</p></article>
           <article class="trust-card"><div class="eyebrow">Safety</div><h2>Record safely</h2><ul><li>Use a light, normal object and never lift a dangerous load.</li><li>Stop immediately if you feel pain, dizziness, or discomfort.</li><li>Get consent before recording another person.</li><li>Do not use the result as a medical, legal, or workplace-safety decision by itself.</li></ul></article>
         </section>
       </section>
     </main>
-    <script type="module" src="./app.js?v=20261102-3"></script>
+    <script type="module" src="./app.js?v=20261223-1"></script>
   </body>
 </html>
