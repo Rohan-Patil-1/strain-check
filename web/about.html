@@ -12,7 +12,7 @@
       * { box-sizing: border-box; }
       body { background: linear-gradient(135deg, #dceafa 0%, #bad5ef 54%, #edf6ff 100%); margin: 0; }
       main { margin: 0 auto; max-width: 74rem; padding: clamp(1rem, 4vw, 3rem); }
-      nav { align-items: center; display: flex; justify-content: space-between; margin-bottom: clamp(3rem, 8vw, 7rem); }
+      nav { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: clamp(3rem, 8vw, 7rem); }
       .brand { align-items: center; display: flex; }
       .brand-logo { display: block; height: 32px; max-width: 100%; width: auto; }
       .eyebrow { color: #123d70; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -46,10 +46,13 @@
       .contact-link svg { fill: currentColor; height: 1.15rem; width: 1.15rem; }
       footer { color: #58718d; font-size: .8rem; line-height: 1.55; margin-top: 4rem; max-width: none; text-align: justify; }
       @media (max-width: 760px) {
+        nav { align-items: flex-start; }
+        nav a { margin-left: auto; }
         h1 { font-size: clamp(2.4rem, 12vw, 4rem); white-space: normal; }
         .author, .workflow, .facts { grid-template-columns: 1fr; }
         .workflow { gap: .75rem; }
         .author-mark { min-height: 8rem; }
+        footer { text-align: left; }
       }
     </style>
   </head>
