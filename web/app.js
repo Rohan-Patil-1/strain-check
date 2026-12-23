@@ -17,6 +17,11 @@ const exportVideoButton = document.querySelector("#export-video");
 const printButton = document.querySelector("#print-report");
 const motionButton = document.querySelector("#motion-toggle");
 const motionStatus = document.querySelector("#motion-status");
+const cameraPreview = document.querySelector("#camera-preview");
+const cameraPreviewWrap = document.querySelector("#camera-preview-wrap");
+const cameraToggle = document.querySelector("#camera-toggle");
+const recordToggle = document.querySelector("#record-toggle");
+const cameraStatus = document.querySelector("#camera-status");
 const languageSelect = document.querySelector("#language");
 const guidanceTitle = document.querySelector("#guidance-title");
 const guidanceMessage = document.querySelector("#guidance-message");
@@ -43,6 +48,11 @@ let videoReady = false;
 let motionCapture;
 let motionCaptureActive = false;
 let motionEstimate = null;
+let cameraStream;
+let cameraRecorder;
+let cameraChunks = [];
+let recordedVideoUrl;
+let videoSourceName;
 
 for (const language of availableLanguages()) {
   const option = document.createElement("option");
@@ -123,10 +133,115 @@ const modelReadyPromise = createPoseLandmarker()
 videoFile.addEventListener("change", () => {
   const [file] = videoFile.files;
   if (!file) return;
+  videoSourceName = file.name;
+  if (recordedVideoUrl) {
+    URL.revokeObjectURL(recordedVideoUrl);
+    recordedVideoUrl = null;
+  }
   video.src = URL.createObjectURL(file);
   videoReady = false;
   status.textContent = modelError ? "Model setup failed. Refresh after checking your connection." : "Video loaded. Preparing it for analysis...";
   updateAnalyzeState();
+});
+
+cameraToggle.addEventListener("click", async () => {
+  if (cameraStream) {
+    stopCameraPreview();
+    cameraStatus.textContent = "Camera preview stopped.";
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    cameraStatus.textContent = "Live camera preview is not supported in this browser. Choose a video file instead.";
+    return;
+  }
+  cameraToggle.disabled = true;
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: { ideal: "environment" },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
+    });
+    cameraPreview.srcObject = cameraStream;
+    await cameraPreview.play();
+    cameraPreviewWrap.classList.add("is-active");
+    cameraToggle.textContent = "Stop camera preview";
+    recordToggle.disabled = !window.MediaRecorder;
+    cameraStatus.textContent = window.MediaRecorder
+      ? "Preview active. Check the framing, then start recording when ready."
+      : "Preview active, but recording is not supported in this browser. Choose a video file instead.";
+  } catch (error) {
+    cameraStream?.getTracks().forEach((track) => track.stop());
+    cameraStream = null;
+    cameraPreview.srcObject = null;
+    cameraPreviewWrap.classList.remove("is-active");
+    cameraStatus.textContent = `Camera unavailable: ${error.message}. You can choose a video file instead.`;
+  } finally {
+    cameraToggle.disabled = false;
+  }
+});
+
+recordToggle.addEventListener("click", () => {
+  if (cameraRecorder?.state === "recording") {
+    cameraToggle.disabled = true;
+    recordToggle.disabled = true;
+    cameraStatus.textContent = "Finishing the recording...";
+    cameraRecorder.stop();
+    return;
+  }
+  if (!cameraStream || !window.MediaRecorder) return;
+  try {
+    const mimeTypes = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"];
+    const mimeType = mimeTypes.find((type) => MediaRecorder.isTypeSupported(type));
+    cameraRecorder = new MediaRecorder(cameraStream, mimeType ? { mimeType } : undefined);
+    cameraChunks = [];
+    cameraRecorder.addEventListener("dataavailable", (event) => {
+      if (event.data.size) cameraChunks.push(event.data);
+    });
+    cameraRecorder.addEventListener("stop", () => {
+      const type = cameraRecorder.mimeType || cameraChunks[0]?.type || "video/webm";
+      const blob = new Blob(cameraChunks, { type });
+      cameraChunks = [];
+      cameraRecorder = null;
+      stopCameraPreview();
+      if (!blob.size) {
+        cameraStatus.textContent = "The recording was empty. Try again or choose a video file.";
+        return;
+      }
+      if (recordedVideoUrl) URL.revokeObjectURL(recordedVideoUrl);
+      recordedVideoUrl = URL.createObjectURL(blob);
+      videoSourceName = `camera-recording.${type.includes("mp4") ? "mp4" : "webm"}`;
+      videoFile.value = "";
+      video.src = recordedVideoUrl;
+      videoReady = false;
+      status.textContent = "Recording ready. Review the clip below while the model finishes loading.";
+      cameraStatus.textContent = "Recording ready. Review the video below, then analyze it when ready.";
+      updateAnalyzeState();
+    }, { once: true });
+    cameraRecorder.start();
+    cameraToggle.disabled = true;
+    recordToggle.textContent = "Stop and use recording";
+    cameraStatus.textContent = "Recording. Keep the full body in frame; press Stop and use recording when finished.";
+  } catch (error) {
+    cameraStatus.textContent = `Could not start recording: ${error.message}`;
+  }
+});
+
+function stopCameraPreview() {
+  cameraStream?.getTracks().forEach((track) => track.stop());
+  cameraStream = null;
+  cameraPreview.srcObject = null;
+  cameraPreviewWrap.classList.remove("is-active");
+  cameraToggle.disabled = false;
+  cameraToggle.textContent = "Preview camera";
+  recordToggle.disabled = true;
+  recordToggle.textContent = "Start recording";
+}
+
+window.addEventListener("pagehide", () => {
+  cameraStream?.getTracks().forEach((track) => track.stop());
 });
 
 video.addEventListener("loadedmetadata", () => {
@@ -315,7 +430,7 @@ function summarize(frames, frequency) {
   const rebaRisk = riskFromAverage(rebaAverage, "REBA");
   const riskLevel = riskRank(rulaRisk) >= riskRank(rebaRisk) ? rulaRisk : rebaRisk;
   const result = {
-    sourceFile: videoFile.files[0]?.name ?? "local-video",
+    sourceFile: videoSourceName ?? videoFile.files[0]?.name ?? "local-video",
     framesAnalyzed: frames.length,
     framesWithPose: frames.filter((frame) => frame.poseDetected).length,
     framesWithCompleteScores: complete.length,

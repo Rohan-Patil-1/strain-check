@@ -25,6 +25,7 @@ The [Week 6-8 task list](docs/week-6-to-8-task-list.md) covers IMU fusion and th
 
 The browser prototype now also includes:
 
+- On-demand live camera preview, framing guidance, and local recording without audio.
 - Optional phone DeviceMotion capture and repetition-frequency estimation.
 - Body-region strain heatmap visualization.
 - Plain-language guidance in English, Spanish, and Hindi.
@@ -37,7 +38,7 @@ For the public prototype URL, follow the [public deployment guide](docs/public-d
 
 ## Optional next steps
 
-The coding work is complete. If desired, use the browser prototype with local sample videos and follow the [public deployment guide](docs/public-deployment.md).
+The browser prototype supports local-file analysis and on-device camera recording. Camera recording still needs hands-on verification across supported phones and browsers.
 
 Do not treat the prototype output as medical, legal, or formal workplace-safety advice.
 
@@ -45,7 +46,7 @@ Do not treat the prototype output as medical, legal, or formal workplace-safety 
 
 The Python flow supports: video -> MediaPipe landmarks -> joint angles -> prototype RULA/REBA scores, with optional IMU repetition-frequency fusion.
 
-The browser flow supports: local video -> MediaPipe Tasks Vision landmarks -> joint angles -> prototype RULA/REBA scores -> overlay, heatmap, guidance, and downloadable reports. See [web/README.md](web/README.md).
+The browser flow supports: selected or camera-recorded local video -> MediaPipe Tasks Vision landmarks -> joint angles -> prototype RULA/REBA scores -> overlay, heatmap, guidance, and downloadable reports. See [web/README.md](web/README.md).
 
 ## Development setup
 

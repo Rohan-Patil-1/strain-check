@@ -6,7 +6,8 @@ The page:
 
 - installs the pose model automatically on first open with download progress;
 - uses MediaPipe Pose Landmarker Full for better landmark quality while remaining practical on phones;
-- lets a user select a local video;
+- lets a user select a local video or start an explicit live camera preview with framing guidance and recording controls;
+- records camera video without audio after permission is granted; camera recordings remain in the browser and use the existing analysis flow;
 - loads MediaPipe Tasks Vision in the browser;
 - samples a full local video timeline with Pose Landmarker;
 - calculates browser-side joint angles;
@@ -26,7 +27,7 @@ Serve the `web` folder from a local HTTP server because browser modules and mode
 py -m http.server 8000 --directory web
 ```
 
-Open `http://localhost:8000`, wait for the model progress bar to reach 100%, choose or record a pilot video, and click **Analyze full video**. The file picker supports camera capture on compatible phones. The sampling rate controls how many frames are analyzed per second. Start with 10 frames/second for a short pilot clip.
+Open `http://localhost:8000` on the development computer, wait for the model progress bar to reach 100%, and either choose a local video or select **Preview camera** to check framing before recording. Camera access starts only after the user selects the button. Select **Stop and use recording** to finish; the clip loads in the review player and can then be analyzed with **Analyze full video**. No audio is recorded, and the camera stream stops after recording. Keep clips short to avoid using excessive device memory. Start with 10 frames/second for a short pilot clip. To test the camera on a separate phone, use the deployed HTTPS site; browsers require a secure context for camera access.
 
 When analysis finishes, **Download annotated video** saves a WebM containing the video, skeleton, detected angles, and per-frame posture status. Green means the current prototype thresholds classify the posture as okay; red means it should be reviewed; amber means pose data was insufficient.
 

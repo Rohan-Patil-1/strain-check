@@ -41,6 +41,20 @@
       .model-state { color: #4c6580; font-size: .88rem; margin: .35rem 0 0; }
       .model-percent { color: var(--forest); font-size: 1.25rem; font-weight: 800; }
       progress { accent-color: var(--coral); display: block; height: .55rem; margin-top: 1rem; width: 100%; }
+      .camera-capture { background: var(--leaf); border: 1px solid var(--line); margin: 1.5rem 0; padding: 1rem; }
+      .camera-intro, .camera-guidance { color: #4c6580; font-size: .88rem; line-height: 1.5; margin: .5rem 0; }
+      .camera-preview-wrap { aspect-ratio: 16 / 9; background: #10233f; margin-top: 1rem; overflow: hidden; position: relative; }
+      .camera-preview-wrap::before { align-items: center; color: #dceafa; content: "Camera preview appears here when enabled"; display: flex; inset: 0; justify-content: center; padding: 1rem; position: absolute; text-align: center; }
+      .camera-preview-wrap.is-active::before { content: none; }
+      .camera-preview { aspect-ratio: auto; display: block; height: 100%; object-fit: cover; position: relative; width: 100%; z-index: 0; }
+      .framing-guide { border: 1px dashed rgba(255,255,255,.85); inset: 8% 17%; pointer-events: none; position: absolute; z-index: 1; }
+      .framing-guide::before { border-left: 1px dashed rgba(255,255,255,.6); border-right: 1px dashed rgba(255,255,255,.6); content: ""; inset: 0 28%; position: absolute; }
+      .framing-guide::after { background: rgba(9,26,51,.72); bottom: .5rem; color: white; content: "Keep the full body in frame"; font-size: .72rem; left: 50%; padding: .3rem .5rem; position: absolute; transform: translateX(-50%); white-space: nowrap; }
+      .camera-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+      .camera-status { color: #4c6580; font-size: .88rem; line-height: 1.5; margin: .75rem 0 0; min-height: 1.4em; }
+      .camera-privacy { color: #5f7690; font-size: .75rem; line-height: 1.45; margin: .5rem 0 0; }
+      .capture-divider { align-items: center; color: #4c6580; display: flex; font-size: .72rem; font-weight: 800; gap: .75rem; justify-content: center; letter-spacing: .08em; margin: 1.5rem 0; text-transform: uppercase; }
+      .capture-divider::before, .capture-divider::after { background: var(--line); content: ""; flex: 1; height: 1px; }
       .upload-row { align-items: stretch; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) auto; margin: 1.5rem 0; }
       .upload-label { align-items: center; background: var(--leaf); border: 1px dashed #6e9bc8; color: var(--forest); cursor: pointer; display: flex; gap: 1rem; min-height: 5rem; padding: 1rem; }
       .upload-label strong { display: block; font-size: 1rem; }
@@ -90,6 +104,9 @@
         .workspace { box-shadow: 6px 6px 0 var(--leaf); padding: 1rem; }
         .model-row > div { flex: 1; min-width: 0; }
         .model-state, .upload-label small { overflow-wrap: anywhere; }
+        .camera-capture { padding: .75rem; }
+        .camera-actions { display: grid; grid-template-columns: 1fr; }
+        .camera-actions button { width: 100%; }
         .upload-row { display: block; }
         .upload-label { margin-bottom: .75rem; }
         .upload-label > div { min-width: 0; }
@@ -121,8 +138,24 @@
           <strong id="model-percent" class="model-percent">0%</strong>
         </div>
         <progress id="model-progress" value="0" max="1" aria-label="Pose model installation progress"></progress>
+        <section class="camera-capture" aria-labelledby="camera-title">
+          <div class="eyebrow" id="camera-title">02 / Record a video here</div>
+          <p class="camera-intro">Preview your camera and check the framing before you record. Camera access starts only when you choose Preview camera.</p>
+          <div class="camera-preview-wrap" id="camera-preview-wrap">
+            <video id="camera-preview" class="camera-preview" autoplay playsinline muted aria-label="Live camera preview"></video>
+            <div class="framing-guide" aria-hidden="true"></div>
+          </div>
+          <div class="camera-actions">
+            <button id="camera-toggle" type="button">Preview camera</button>
+            <button id="record-toggle" type="button" disabled>Start recording</button>
+          </div>
+          <p id="camera-status" class="camera-status" role="status" aria-live="polite">Camera is off. Enable the preview to check the view before recording.</p>
+          <p class="camera-privacy">No audio is recorded. The video stays in this browser and is not uploaded by the app.</p>
+          <p class="camera-guidance">For a useful clip, keep the participant’s full body visible, use steady phone placement and good lighting, and record only a safe task with the participant’s consent.</p>
+        </section>
+        <div class="capture-divider" aria-hidden="true">Or choose a video already recorded</div>
         <div class="upload-row">
-          <label class="upload-label" for="video-file"><span>02</span><div><strong>Choose a video from your device</strong><small>Your normal device picker opens · no camera is forced</small></div></label>
+          <label class="upload-label" for="video-file"><span>03</span><div><strong>Choose a video from your device</strong><small>Select a local video file · it stays on this device</small></div></label>
           <input id="video-file" type="file" accept="video/*">
           <button id="analyze" type="button" title="Choose a video first" disabled>Analyze full video</button>
         </div>
